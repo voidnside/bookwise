@@ -112,23 +112,32 @@ localhost defaults for development. In production each app gets its own domain.
 ### 1. Prerequisites
 
 - Node.js 20+ and pnpm
-- PostgreSQL 14+ (needs the `btree_gist` and `pgcrypto` extensions — both standard)
+- Nothing else — the database ships with the repo (see below)
 
 ### 2. Configure
 
-Create `apps/business/.env.local` (and `apps/customer/.env.local`) with:
+Copy the env templates and adjust if needed:
 
 ```bash
-DATABASE_URL=postgres://postgres@localhost:5433/bookwise
+cp apps/business/.env.example apps/business/.env.local
+cp apps/customer/.env.example apps/customer/.env.local
 ```
+
+The defaults point at the embedded development database on `:5433`.
 
 ### 3. Install, migrate, seed
 
 ```bash
 pnpm install
-pnpm db:migrate     # applies migrations/*.sql (tracked in schema_migrations)
-pnpm db:seed        # demo businesses + services + appointments
+pnpm db:dev        # embedded PostgreSQL on :5433 — no system install; keep it running
+pnpm db:migrate    # applies migrations/*.sql (tracked in schema_migrations)
+pnpm db:seed       # demo businesses + services + appointments
 ```
+
+`pnpm db:dev` stores its data under `.data/` (gitignored) and matches the
+`btree_gist` and `pgcrypto` extensions the schema needs. Prefer your own
+PostgreSQL 14+? Point `DATABASE_URL` in the `.env.local` files at it and skip
+`db:dev` — everything else stays the same.
 
 ### 4. Run
 
