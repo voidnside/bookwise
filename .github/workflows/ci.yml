@@ -23,6 +23,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # .env.local is gitignored; a fresh checkout copies the templates,
+      # exactly as the README says.
+      - name: Configure environment
+        run: |
+          for d in apps/business apps/customer apps/marketing packages/db; do
+            if [ -f "$d/.env.example" ]; then cp "$d/.env.example" "$d/.env.local"; fi
+          done
+
       - name: Lint
         run: pnpm lint
 
