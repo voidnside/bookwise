@@ -1,0 +1,32 @@
+{
+  "name": "@voidnside/booking",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Booking domain rules shared by the customer and business apps: availability loading, conflict-safe booking, cancellations, and booking-form schemas.",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "clean": "rm -rf .turbo tsconfig.tsbuildinfo"
+  },
+  "dependencies": {
+    "@voidnside/availability": "workspace:*",
+    "@voidnside/db": "workspace:*",
+    "drizzle-orm": "^0.45.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "typescript": "^5",
+    "vitest": "^4.1.12"
+  }
+}
