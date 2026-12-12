@@ -13,11 +13,13 @@
     "format": "biome format --write .",
     "fix": "biome check --write .",
     "clean": "turbo clean",
+    "db:dev": "node scripts/dev-db.mjs",
     "db:migrate": "pnpm --filter @voidnside/db db:migrate",
     "db:seed": "pnpm --filter @voidnside/db db:seed"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
+    "embedded-postgres": "17.12.0-beta.19",
     "turbo": "^2.11.13"
   },
   "packageManager": "pnpm@11.1.3"

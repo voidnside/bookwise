@@ -20,6 +20,9 @@ coverage
 # turborepo
 .turbo/
 
+# local embedded PostgreSQL data
+.data/
+
 # production
 /build
 dist
