@@ -8,6 +8,13 @@ and appointments from a calendar.
 
 **Tooling:** pnpm workspaces · Turborepo · Biome
 
+## Status
+
+Complete and tested locally, **not deployed** — there is no hosted demo. The
+setup below starts an embedded PostgreSQL and all three apps on your own
+machine; the seeded businesses, services and appointments are
+**development-only sample data**, never production content.
+
 ## Portfolio highlights
 
 - **Authentication & roles** — owner sessions (hashed tokens in http-only
