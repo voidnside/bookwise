@@ -29,6 +29,33 @@ and appointments from a calendar.
   constraint still guards overlaps. Destructive actions are two-step confirmed
   and every action reports via toast.
 
+## Screenshots
+
+**Public booking page — services, prices and live availability**
+
+![Sharp Cuts Barbers booking page listing services, dates and available time slots](docs/screenshots/01-booking-page.jpeg)
+**Slot selected — name, email and a single confirm click**
+
+![Booking form with a selected time slot, name and email fields and a Book button](docs/screenshots/02-booking-form.jpeg)
+**Confirmed — private cancel link with a server-enforced cutoff**
+
+![Booking confirmation reading You're booked with appointment details and a Cancel appointment button](docs/screenshots/03-confirmation.jpeg)
+**Owner calendar — the new booking among the day's appointments**
+
+![Dark month calendar showing appointment chips on December 14, 15 and 16](docs/screenshots/04-owner-calendar.jpeg)
+**Timezone and booking rules: 15-minute slots, 4-hour lead time**
+
+![Business settings form with America/New_York timezone, slot interval and lead time](docs/screenshots/05-owner-business.jpeg)
+**Services manager — duration, price and customer visibility**
+
+![Add a service form with name, description, duration and price fields](docs/screenshots/06-owner-services.jpeg)
+**Weekly hours with per-day open/closed control**
+
+![Weekly schedule showing 9:00 AM to 7:00 PM opening hours for weekdays](docs/screenshots/07-owner-hours.jpeg)
+**Marketing site — the third app in the monorepo**
+
+![Bookwise homepage hero reading Book local services in seconds](docs/screenshots/08-marketing.jpeg)
+
 ## Architecture
 
 A pnpm + Turborepo monorepo with three deployable apps and shared packages. The
